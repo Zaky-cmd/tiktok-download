@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikSave - TikTok Video Downloader</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Menggunakan Material Symbols Rounded agar icon persis seperti di gambar -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-icon">
+                <span class="material-symbols-rounded">download</span>
+            </div>
+            <h1>TikSave</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h2>TikTok Video<br>Downloader</h2>
+            <p>Download TikTok videos without watermark for free. Fast, secure, and works on any device.</p>
+        </div>
+
+        <!-- Input Section -->
+        <div class="search-section">
+            <form id="downloadForm">
+                <span class="material-symbols-rounded link-icon">link</span>
+                <input type="text" id="urlInput" placeholder="Paste TikTok link here..." autocomplete="off">
+                <button type="submit" id="submitBtn">
+                    <span class="material-symbols-rounded">download</span>
+                </button>
+            </form>
+            <div id="errorMessage" class="error-msg"></div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Mengambil data video...</p>
+        </div>
+
+        <!-- Initial Features Section (Sesuai Gambar 1) -->
+        <div id="featuresSection" class="features">
+            <div class="feature-card">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-rounded">play_arrow</span>
+                </div>
+                <h3>No Watermark</h3>
+                <p>Download videos in original quality without the TikTok logo.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-wrapper">
+                    <span class="material-symbols-rounded">music_note</span>
+                </div>
+                <!-- Text terpotong di gambar, kita buat default -->
+                <h3>MP3 Audio</h3>
+                <p>Extract and download audio directly from TikTok videos.</p>
+            </div>
+        </div>
+
+        <!-- Result Section (Sesuai Gambar 2 & 3) -->
+        <div id="resultBox" class="result-card hidden">
+            <!-- Video Player -->
+            <div class="video-wrapper">
+                <video id="previewVideo" controls playsinline preload="auto"></video>
+            </div>
+            
+            <!-- Author Info -->
+            <div class="author-info">
+                <img id="authorAvatar" src="" alt="Avatar">
+                <div class="author-text">
+                    <h3 id="authorName">@username</h3>
+                    <p id="videoDesc">deskripsi video #tags</p>
+                </div>
+            </div>
+
+            <!-- Download Buttons -->
+            <div class="download-actions">
+                <button class="dl-btn dl-btn-primary" onclick="downloadFile('noWatermark', 'video')">
+                    <span class="material-symbols-rounded left-icon">play_arrow</span>
+                    Download Without Watermark
+                    <span class="material-symbols-rounded right-icon">download</span>
+                </button>
+                
+                <button class="dl-btn dl-btn-secondary" onclick="downloadFile('watermark', 'video')">
+                    <span class="material-symbols-rounded left-icon">play_arrow</span>
+                    Download With Watermark
+                    <span class="material-symbols-rounded right-icon">download</span>
+                </button>
+
+                <button class="dl-btn dl-btn-secondary" onclick="downloadFile('audio', 'audio')">
+                    <span class="material-symbols-rounded left-icon">music_note</span>
+                    Download Audio (MP3)
+                    <span class="material-symbols-rounded right-icon">download</span>
+                </button>
+                
+                <div class="status-indicator">
+                    <span class="material-symbols-rounded icon-check">check_circle</span>
+                    Ready to download
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
